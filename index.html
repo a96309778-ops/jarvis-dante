@@ -1,36 +1,52 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#000000"><title>JARVIS</title>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
-.bg{position:fixed;inset:0;background:radial-gradient(600px 400px at 50% 0%,#1a2bff33,transparent),radial-gradient(500px 300px at 90% 90%,#FFD70022,transparent),#000}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:relative;z-index:2}
-.logo{font-weight:900;letter-spacing:3px;font-size:18px}.logo span{color:#FFD700}.badge{font-size:11px;background:#FFD700;color:#000;padding:5px 10px;border-radius:20px;font-weight:800}
-.hero{text-align:center;padding:10px 20px 0;position:relative;z-index:2}
-.reactor{width:110px;height:110px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#fff 0%,#7dd3fc 25%,#0284c7 55%,#0ea5e9 75%,transparent 76%);box-shadow:0 0 40px #38bdf8,0 0 90px #38bdf866, inset 0 0 20px #fff;animation:pulse 2.2s infinite;display:flex;align-items:center;justify-content:center;font-size:34px}
-@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 40px #38bdf8}50%{transform:scale(1.06);box-shadow:0 0 70px #38bdf8}}
-.hero h1{margin:14px 0 4px;font-size:32px;letter-spacing:6px}.hero h1 b{color:#FFD700}
-.hero p{color:#9ca3af;margin:0;font-size:13px;letter-spacing:1px}
-#chat{height:calc(100vh - 340px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:2}
-.msg{max-width:85%;padding:13px 16px;border-radius:20px;line-height:1.5;font-size:15px;white-space:pre-wrap}
-.me{align-self:flex-end;background:#FFD700;color:#000;font-weight:600;border-bottom-right-radius:6px}
-.ai{align-self:flex-start;background:#111827;border:1px solid #27272a;border-bottom-left-radius:6px}
-.ai b{color:#FFD700}
-.time{font-size:10px;color:#6b7280;margin-top:6px;text-align:center}
-.bottom{position:fixed;left:0;right:0;bottom:0;padding:12px 14px 18px;background:linear-gradient(transparent,#000 30%);z-index:3}
-.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.pills button{white-space:nowrap;background:#111827;border:1px solid #27272a;color:#d1d5db;padding:8px 14px;border-radius:20px;font-size:12px}
-.inputBox{display:flex;gap:8px;background:#111827;border:1px solid #333;padding:6px;border-radius:30px}
-.inputBox input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:10px 14px;font-size:15px}
-.send{width:48px;height:48px;border-radius:50%;background:#FFD700;border:none;font-size:20px}
-.mic{width:48px;height:48px;border-radius:50%;background:#fff;border:none;font-size:20px}
-</style></head>
-<body><div class="bg"></div>
-<div class="top"><div class="logo">J.A.R.V.I.S <span>✦</span></div><div class="badge">© 2026 DANTE</div></div>
-<div class="hero"><div class="reactor">⚡</div><h1>HELLO, <b>SIR</b></h1><p>I AM JARVIS • BUILT BY DANTE • ONLINE</p></div>
-<div id="chat"><div class="msg ai"><b>JARVIS:</b> Hello Sir. I am online and ready. How can I assist you today?</div></div>
-<div class="bottom"><div class="pills"><button onclick="quick('Who are you?')">Who are you?</button><button onclick="quick('Write a story')">Write a story</button><button onclick="quick('Help me study')">Help me study</button><button onclick="quick('Give me a business idea')">Business idea</button></div>
-<div class="inputBox"><input id="q" placeholder="Ask JARVIS anything..." onkeydown="if(event.key==='Enter')send()"><button class="mic" onclick="speak()">🎤</button><button class="send" onclick="send()">↑</button></div><div class="time">JARVIS • Created by Dante • All rights reserved 2026</div></div>
+*{box-sizing:border-box}body{margin:0;background:#020617;color:#e2e8f0;font-family:system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:16px;text-align:center;border-bottom:1px solid #1e293b}
+header h1{color:#22d3ee;letter-spacing:4px;margin:0;font-size:22px}
+header p{color:#94a3b8;margin:6px 0 0}
+#chat{flex:1;padding:16px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:12px 14px;border-radius:14px;line-height:1.7;white-space:pre-wrap}
+.user{background:#0ea5e9;color:#fff;align-self:flex-start}
+.ai{background:#0f172a;border:1px solid #1e293b;align-self:flex-end}
+#keyBox{margin:12px 16px 0;background:#0f172a;border:1px solid #f59e0b;padding:12px;border-radius:12px}
+#keyBox input{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff;margin:8px 0}
+button{padding:10px 16px;border:0;border-radius:10px;background:#22d3ee;font-weight:700;cursor:pointer}
+#form{display:flex;gap:8px;padding:14px;background:#0f172a}
+#input{flex:1;padding:12px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff}
+</style>
+</head>
+<body>
+<header>
+<h1>J.A.R.V.I.S</h1>
+<p>HELLO, SIR - انا جاهز</p>
+</header>
+<div id="keyBox">
+<b style="color:#fbbf24">🔑 حط مفتاح Gemini هنا (هيتحفظ عندك بس):</b>
+<input id="apiKey" type="password" placeholder="الصق المفتاح اللي بيبدأ بـ AIza... هنا">
+<button onclick="saveKey()">حفظ المفتاح</button>
+<p id="keyStatus" style="color:#94a3b8;font-size:13px;margin:8px 0 0"></p>
+</div>
+<div id="chat">
+<div class="msg ai">أهلاً سيدي، أنا جارفيس. اطلب مني أي حاجة.</div>
+</div>
+<form id="form" onsubmit="send(event)">
+<input id="input" placeholder="اكتب رسالتك لجارفيس..." autocomplete="off">
+<button>إرسال</button>
+</form>
 <script>
-function quick(t){document.getElementById('q').value=t;send()}
-async function send(){let i=document.getElementById('q');let q=i.value.trim();if(!q)return;i.value='';let c=document.getElementById('chat');c.innerHTML+=`<div class="msg me">${q}</div>`;c.innerHTML+=`<div class="msg ai" id="typing">JARVIS is thinking...</div>`;c.scrollTop=c.scrollHeight;
-let r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});let d=await r.json();document.getElementById('typing').remove();c.innerHTML+=`<div class="msg ai"><b>JARVIS:</b> ${d.reply.replace(/\| © Dante 2026/g,'')}</div>`;c.scrollTop=c.scrollHeight;let u=new SpeechSynthesisUtterance(d.reply);u.lang='en-US';u.rate=0.95;u.pitch=0.3;speechSynthesis.speak(u)}
-function speak(){let rec=new webkitSpeechRecognition();rec.lang='en-US';rec.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;send()};rec.start()}
-</script></body></html>
+const chat=document.getElementById('chat');
+const input=document.getElementById('input');
+const keyInput=document.getElementById('apiKey');
+const keyStatus=document.getElementById('keyStatus');
+if(localStorage.getItem('gemini_key')){keyInput.value=localStorage.getItem('gemini_key');keyStatus.textContent='✅ المفتاح محفوظ وجاهز';}
+function saveKey(){const k=keyInput.value.trim();if(!k)return alert('الصق المفتاح الأول');localStorage.setItem('gemini_key',k);keyStatus.textContent='✅ اتحفظ! جارفيس بقى بعقل حقيقي';}
+function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+async function send(e){e.preventDefault();const text=input.value.trim();if(!text)return;add(text,'user');input.value='';const key=localStorage.getItem('gemini_key');if(!key)return add('حط المفتاح فوق الأول عشان أرد عليك بعقل حقيقي','ai');const loading=add('جارفيس بيفكر...','ai');try{const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'انت جارفيس مساعد ذكي، رد بالعربي المصري باختصار وبطريقة جامدة. سؤال المستخدم: '+text}]}]})});const data=await res.json();loading.textContent=data.candidates?.[0]?.content?.parts?.[0]?.text||'المفتاح فيه مشكلة، اتأكد انك نسخته كامل';}catch(err){loading.textContent='فيه مشكلة في النت، جرب تاني';}}
+</script>
+</body>
+</html>
